@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>أكاديمية مدحت العدل | AG Academy</title>
+    <meta
+      name="description"
+      content="سجّل اهتمامك بدورات أكاديمية مدحت العدل. Register your interest in AG Academy courses."
+    />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#interest-form">تخطي إلى النموذج / Skip to form</a>
+    <div class="bg" aria-hidden="true">
+      <div class="bg__layers">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <header class="site-header">
+        <a class="brand" href="#top">
+          <img src="assets/logo-header.png" alt="AG Academy — أكاديمية مدحت العدل" />
+        </a>
+        <a class="header-cta" href="#interest-form">
+          <span>
+            <strong>سجّل اهتمامك</strong>
+            <small lang="en">Register your interest</small>
+          </span>
+        </a>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div>
+            <p class="kicker">أكاديمية مدحت العدل</p>
+            <h1>
+              سجّل اهتمامك بالدورة المناسبة لك
+              <span class="en" lang="en">Tell us which course you want to join</span>
+            </h1>
+            <p class="lede">
+              أخبرنا باسمك، الدورة، المحاضر، والموقع الأنسب لك في الشيخ زايد أو القاهرة الجديدة أو أي منطقة أخرى.
+              <span class="en" lang="en">
+                Share your details, preferred course, instructor, and the most convenient location.
+              </span>
+            </p>
+            <div class="pills">
+              <a class="pill" href="#location-field">الشيخ زايد<span lang="en">Sheikh Zayed</span></a>
+              <a class="pill" href="#location-field">القاهرة الجديدة<span lang="en">New Cairo</span></a>
+              <a class="pill" href="#location-field">أو منطقة أخرى<span lang="en">Or another area</span></a>
+            </div>
+          </div>
+          <div class="hero__art">
+            <img src="assets/logo-hero.png" alt="شعار AG Academy" width="420" height="381" />
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="form-title">
+          <div class="form-card">
+            <div class="form-card__head" id="form-head">
+              <h2 id="form-title">
+                نموذج التسجيل
+                <span class="en" lang="en">Registration form</span>
+              </h2>
+              <img src="assets/logo-ag-line.png" alt="" width="160" height="57" />
+            </div>
+
+            <div id="success-panel" class="success-panel hidden" tabindex="-1">
+              <img src="assets/logo-mark.png" alt="" width="120" height="107" />
+              <h2>تم استلام بياناتك</h2>
+              <p>
+                شكراً لاهتمامك بأكاديمية مدحت العدل. سنتواصل معك قريباً.
+                <span class="en" lang="en">
+                  Thank you for your interest in AG Academy. We will contact you soon.
+                </span>
+              </p>
+            </div>
+
+            <form id="interest-form" novalidate>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="name">
+                    الاسم
+                    <span class="req" aria-hidden="true">*</span>
+                    <span class="en" lang="en">Name</span>
+                  </label>
+                  <input id="name" name="name" type="text" autocomplete="name" required />
+                  <div class="error" id="error-name" role="alert"></div>
+                </div>
+
+                <div class="field">
+                  <label for="phone">
+                    الهاتف
+                    <span class="req" aria-hidden="true">*</span>
+                    <span class="en" lang="en">Phone</span>
+                  </label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    class="ltr"
+                    type="tel"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    placeholder="01xxxxxxxxx"
+                    required
+                  />
+                  <div class="error" id="error-phone" role="alert"></div>
+                </div>
+
+                <div class="field">
+                  <label for="email">
+                    البريد الإلكتروني
+                    <span class="req" aria-hidden="true">*</span>
+                    <span class="en" lang="en">Email</span>
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    class="ltr"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="name@email.com"
+                    required
+                  />
+                  <div class="error" id="error-email" role="alert"></div>
+                </div>
+
+                <div class="field">
+                  <label for="age">
+                    العمر
+                    <span class="req" aria-hidden="true">*</span>
+                    <span class="en" lang="en">Age</span>
+                  </label>
+                  <input
+                    id="age"
+                    name="age"
+                    class="ltr"
+                    type="number"
+                    inputmode="numeric"
+                    min="10"
+                    max="99"
+                    required
+                  />
+                  <div class="error" id="error-age" role="alert"></div>
+                </div>
+
+                <div class="field full">
+                  <label for="profession">
+                    المهنة
+                    <span class="req" aria-hidden="true">*</span>
+                    <span class="en" lang="en">Profession</span>
+                  </label>
+                  <input id="profession" name="profession" type="text" autocomplete="organization-title" required />
+                  <div class="error" id="error-profession" role="alert"></div>
+                </div>
+
+                <div class="field full">
+                  <label for="course">
+                    ما هي الدورة التي تهتم بالالتحاق بها؟
+                    <span class="req" aria-hidden="true">*</span>
+                    <span class="en" lang="en">What course are you interested to take?</span>
+                  </label>
+                  <input id="course" name="course" type="text" required />
+                  <div class="error" id="error-course" role="alert"></div>
+                </div>
+
+                <div class="field full">
+                  <label for="instructor">
+                    من المحاضر الذي تود حضور دورته / دورتها؟
+                    <span class="req" aria-hidden="true">*</span>
+                    <span class="en" lang="en">Which instructor would you like to attend his/her course?</span>
+                  </label>
+                  <input id="instructor" name="instructor" type="text" required />
+                  <div class="error" id="error-instructor" role="alert"></div>
+                </div>
+
+                <fieldset class="field full" id="location-field">
+                  <legend>
+                    أي موقع سيكون أكثر ملاءمة لك؟
+                    <span class="req" aria-hidden="true">*</span>
+                    <span class="en" lang="en">
+                      Which location would be more convenient: Sheikh Zayed, New Cairo, or another area?
+                    </span>
+                  </legend>
+                  <div class="choices">
+                    <label class="choice">
+                      <input type="radio" name="location" value="sheikh-zayed" />
+                      <span>
+                        <strong>الشيخ زايد</strong>
+                        <em lang="en">Sheikh Zayed</em>
+                      </span>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="location" value="new-cairo" />
+                      <span>
+                        <strong>القاهرة الجديدة</strong>
+                        <em lang="en">New Cairo</em>
+                      </span>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="location" value="other" />
+                      <span>
+                        <strong>منطقة أخرى</strong>
+                        <em lang="en">Another area</em>
+                      </span>
+                    </label>
+                  </div>
+                  <div class="error" id="error-location" role="alert"></div>
+                </fieldset>
+
+                <div class="field full hidden" id="other-location-wrap">
+                  <label for="otherLocation">
+                    اذكر المنطقة
+                    <span class="en" lang="en">Please specify the area</span>
+                  </label>
+                  <input id="otherLocation" name="otherLocation" type="text" />
+                  <div class="error" id="error-otherLocation" role="alert"></div>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <p class="hint">
+                  الحقول المعلّمة بـ * مطلوبة
+                  <span class="en" lang="en">Fields marked with * are required</span>
+                </p>
+                <button class="submit" id="submit-btn" type="submit">
+                  إرسال الاهتمام
+                  <span class="en" lang="en">Submit interest</span>
+                </button>
+              </div>
+            </form>
+            <div id="form-status" class="status hidden" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <img src="assets/logo-wordmark.png" alt="مدحت العدل Academy" />
+        <p>
+          أكاديمية مدحت العدل — AG Academy
+          <span class="en" lang="en">Registration of interest</span>
+        </p>
+      </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

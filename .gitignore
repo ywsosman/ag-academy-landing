@@ -2,6 +2,8 @@
 Thumbs.db
 desktop.ini
 .env
-.env.*
+.env.local
+.env.*.local
+node_modules
 *.log
 .vercel

@@ -5,7 +5,7 @@ const otherWrap = document.getElementById("other-location-wrap");
 const otherInput = document.getElementById("otherLocation");
 const submitBtn = document.getElementById("submit-btn");
 
-const FORM_ENDPOINT = ""; // e.g. "https://formsubmit.co/ajax/youremail@domain.com"
+const FORM_ENDPOINT = "/api/submit";
 
 const messages = {
   required: {
@@ -146,16 +146,15 @@ form.addEventListener("submit", async (event) => {
   submitBtn.disabled = true;
 
   try {
-    if (FORM_ENDPOINT) {
-      const body = new FormData();
-      Object.entries(payload).forEach(([key, value]) => body.append(key, value));
-      const response = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        body,
-        headers: { Accept: "application/json" },
-      });
-      if (!response.ok) throw new Error("submit-failed");
-    }
+    const response = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) throw new Error("submit-failed");
 
     form.classList.add("hidden");
     document.getElementById("form-head").classList.add("hidden");

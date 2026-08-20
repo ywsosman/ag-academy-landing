@@ -3,11 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>أكاديمية مدحت العدل | AG Academy</title>
-    <meta
-      name="description"
-      content="سجل في الدورة اللي تناسبك. Register for the course you want."
-    />
+    <title>AG Academy</title>
+    <meta name="description" content="قول لنا الورشة اللي إنت عايزها. Tell us the workshop you want." />
     <link rel="icon" href="assets/favicon.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +15,7 @@
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#interest-form">روح للتسجيل / Skip to form</a>
+    <a class="skip-link" href="#interest-form" data-i18n="skip">روح للتسجيل</a>
     <div class="bg" aria-hidden="true">
       <div class="bg__layers">
         <span></span>
@@ -29,69 +26,54 @@
 
     <div class="wrap">
       <header class="site-header">
-        <a class="brand" href="#top">
-          <img src="assets/logo-header.png" alt="AG Academy — أكاديمية مدحت العدل" />
-        </a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn is-active" data-lang="ar" aria-pressed="true">AR</button>
+        </div>
         <a class="header-cta" href="#interest-form">
-          <span>
-            <strong>سجل دلوقتي</strong>
-            <small lang="en">Register</small>
-          </span>
+          <strong data-i18n="cta">سجل دلوقتي</strong>
         </a>
       </header>
 
       <main id="top">
         <section class="hero">
           <div>
-            <h1>
-              قول لنا الدورة اللي نفسك فيها
-              <span class="en" lang="en">Which course do you want?</span>
-            </h1>
-            <p class="lede">
-              اكتب بياناتك والدورة والمحاضر، وحدد المكان الأريح ليك: الشيخ زايد، القاهرة الجديدة، أو أي منطقة تانية.
-              <span class="en" lang="en">
-                Your details, the course, the instructor, and the location that works for you.
-              </span>
-            </p>
+            <h1 data-i18n="headline">قول لنا الورشة اللي إنت عايزها</h1>
             <div class="pills">
-              <a class="pill" href="#location-field">الشيخ زايد<span lang="en">Sheikh Zayed</span></a>
-              <a class="pill" href="#location-field">القاهرة الجديدة<span lang="en">New Cairo</span></a>
-              <a class="pill" href="#location-field">منطقة تانية<span lang="en">Another area</span></a>
+              <a class="pill" href="#location-field" data-i18n="locZayed">الشيخ زايد</a>
+              <a class="pill" href="#location-field" data-i18n="locCairo">القاهرة الجديدة</a>
+              <a class="pill" href="#location-field" data-i18n="locOther">منطقة تانية</a>
             </div>
           </div>
           <div class="hero__art">
-            <img src="assets/logo-hero.png" alt="شعار AG Academy" width="420" height="381" />
+            <img src="assets/logo-hero.png" alt="AG Academy" width="420" height="381" />
           </div>
         </section>
 
         <section class="form-section" aria-labelledby="form-title">
           <div class="form-card">
             <div class="form-card__head" id="form-head">
-              <h2 id="form-title">
-                التسجيل
-                <span class="en" lang="en">Register</span>
-              </h2>
-              <img src="assets/logo-ag-line.png" alt="" width="160" height="57" />
+              <div>
+                <h2 id="form-title" data-i18n="formTitle">التسجيل</h2>
+                <p class="form-required-note">
+                  <span class="req">*</span>
+                  <span data-i18n="requiredNote">مطلوب</span>
+                </p>
+              </div>
             </div>
 
             <div id="success-panel" class="success-panel hidden" tabindex="-1">
               <img src="assets/logo-mark.png" alt="" width="120" height="107" />
-              <h2>تمام، البيانات وصلت</h2>
-              <p>
-                شكراً، هنتواصل معاك قريب.
-                <span class="en" lang="en">
-                  Thanks. We'll get back to you soon.
-                </span>
-              </p>
+              <h2 data-i18n="successTitle">تمام، البيانات وصلت</h2>
+              <p data-i18n="successBody">شكراً، هنتواصل معاك قريب.</p>
             </div>
 
             <form id="interest-form" novalidate>
               <div class="grid-2">
                 <div class="field">
                   <label for="name">
-                    الاسم
-                    <span class="req" aria-hidden="true">*</span>
-                    <span class="en" lang="en">Name</span>
+                    <span data-i18n="name">الاسم</span>
+                    <span class="req">* <span data-i18n="required">مطلوب</span></span>
                   </label>
                   <input id="name" name="name" type="text" autocomplete="name" required />
                   <div class="error" id="error-name" role="alert"></div>
@@ -99,9 +81,8 @@
 
                 <div class="field">
                   <label for="phone">
-                    الموبايل
-                    <span class="req" aria-hidden="true">*</span>
-                    <span class="en" lang="en">Phone</span>
+                    <span data-i18n="phone">الموبايل</span>
+                    <span class="req">* <span data-i18n="required">مطلوب</span></span>
                   </label>
                   <input
                     id="phone"
@@ -118,9 +99,8 @@
 
                 <div class="field">
                   <label for="email">
-                    الإيميل
-                    <span class="req" aria-hidden="true">*</span>
-                    <span class="en" lang="en">Email</span>
+                    <span data-i18n="email">البريد الإلكتروني</span>
+                    <span class="req">* <span data-i18n="required">مطلوب</span></span>
                   </label>
                   <input
                     id="email"
@@ -136,9 +116,8 @@
 
                 <div class="field">
                   <label for="age">
-                    العمر
-                    <span class="req" aria-hidden="true">*</span>
-                    <span class="en" lang="en">Age</span>
+                    <span data-i18n="age">السن</span>
+                    <span class="req">* <span data-i18n="required">مطلوب</span></span>
                   </label>
                   <input
                     id="age"
@@ -155,9 +134,8 @@
 
                 <div class="field full">
                   <label for="profession">
-                    المهنة
-                    <span class="req" aria-hidden="true">*</span>
-                    <span class="en" lang="en">Profession</span>
+                    <span data-i18n="profession">المهنة</span>
+                    <span class="req">* <span data-i18n="required">مطلوب</span></span>
                   </label>
                   <input id="profession" name="profession" type="text" autocomplete="organization-title" required />
                   <div class="error" id="error-profession" role="alert"></div>
@@ -165,9 +143,8 @@
 
                 <div class="field full">
                   <label for="course">
-                    الدورة اللي نفسك فيها؟
-                    <span class="req" aria-hidden="true">*</span>
-                    <span class="en" lang="en">Which course do you want?</span>
+                    <span data-i18n="workshop">الورشة اللي إنت عايزها؟</span>
+                    <span class="req">* <span data-i18n="required">مطلوب</span></span>
                   </label>
                   <input id="course" name="course" type="text" required />
                   <div class="error" id="error-course" role="alert"></div>
@@ -175,9 +152,8 @@
 
                 <div class="field full">
                   <label for="instructor">
-                    حابب تحضر لمين؟
-                    <span class="req" aria-hidden="true">*</span>
-                    <span class="en" lang="en">Which instructor do you want?</span>
+                    <span data-i18n="instructor">حابب تحضر لمين؟</span>
+                    <span class="req">* <span data-i18n="required">مطلوب</span></span>
                   </label>
                   <input id="instructor" name="instructor" type="text" required />
                   <div class="error" id="error-instructor" role="alert"></div>
@@ -185,32 +161,26 @@
 
                 <fieldset class="field full" id="location-field">
                   <legend>
-                    المكان الأريح ليك؟
-                    <span class="req" aria-hidden="true">*</span>
-                    <span class="en" lang="en">
-                      Sheikh Zayed, New Cairo, or another area?
-                    </span>
+                    <span data-i18n="location">المكان المناسب ليك؟</span>
+                    <span class="req">* <span data-i18n="required">مطلوب</span></span>
                   </legend>
                   <div class="choices">
                     <label class="choice">
                       <input type="radio" name="location" value="sheikh-zayed" />
                       <span>
-                        <strong>الشيخ زايد</strong>
-                        <em lang="en">Sheikh Zayed</em>
+                        <strong data-i18n="locZayed">الشيخ زايد</strong>
                       </span>
                     </label>
                     <label class="choice">
                       <input type="radio" name="location" value="new-cairo" />
                       <span>
-                        <strong>القاهرة الجديدة</strong>
-                        <em lang="en">New Cairo</em>
+                        <strong data-i18n="locCairo">القاهرة الجديدة</strong>
                       </span>
                     </label>
                     <label class="choice">
                       <input type="radio" name="location" value="other" />
                       <span>
-                        <strong>منطقة تانية</strong>
-                        <em lang="en">Another area</em>
+                        <strong data-i18n="locOther">منطقة تانية</strong>
                       </span>
                     </label>
                   </div>
@@ -219,8 +189,8 @@
 
                 <div class="field full hidden" id="other-location-wrap">
                   <label for="otherLocation">
-                    اكتب المنطقة
-                    <span class="en" lang="en">Which area?</span>
+                    <span data-i18n="otherArea">اكتب المنطقة</span>
+                    <span class="req">* <span data-i18n="required">مطلوب</span></span>
                   </label>
                   <input id="otherLocation" name="otherLocation" type="text" />
                   <div class="error" id="error-otherLocation" role="alert"></div>
@@ -228,13 +198,8 @@
               </div>
 
               <div class="form-actions">
-                <p class="hint">
-                  الخانات اللي عليها * مطلوبة
-                  <span class="en" lang="en">* required</span>
-                </p>
-                <button class="submit" id="submit-btn" type="submit">
+                <button class="submit" id="submit-btn" type="submit" data-i18n="send">
                   ابعت
-                  <span class="en" lang="en">Send</span>
                 </button>
               </div>
             </form>
@@ -244,10 +209,8 @@
       </main>
 
       <footer class="site-footer">
-        <img src="assets/logo-wordmark.png" alt="مدحت العدل Academy" />
-        <p>
-          AG Academy
-        </p>
+        <img src="assets/logo-wordmark.png" alt="AG Academy" />
+        <p>AG Academy</p>
       </footer>
     </div>
 

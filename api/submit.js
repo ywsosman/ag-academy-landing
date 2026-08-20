@@ -51,9 +51,9 @@ export default async function handler(req, res) {
     ["Name / الاسم", payload.name],
     ["Phone / الهاتف", payload.phone],
     ["Email / البريد الإلكتروني", payload.email],
-    ["Age / العمر", payload.age],
+    ["Age / السن", payload.age],
     ["Profession / المهنة", payload.profession],
-    ["Course / الدورة", payload.course],
+    ["Workshop / الورشة", payload.course],
     ["Instructor / المحاضر", payload.instructor],
     ["Location / الموقع", payload.location],
   ];

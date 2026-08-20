@@ -6,29 +6,97 @@ const otherInput = document.getElementById("otherLocation");
 const submitBtn = document.getElementById("submit-btn");
 
 const FORM_ENDPOINT = "/api/submit";
+const LANG_KEY = "ag-academy-lang";
 
-const messages = {
-  required: {
-    ar: "الخانة دي مطلوبة",
-    en: "This field is required",
+const i18n = {
+  ar: {
+    skip: "روح للتسجيل",
+    cta: "سجل دلوقتي",
+    headline: "قول لنا الورشة اللي إنت عايزها",
+    formTitle: "التسجيل",
+    required: "مطلوب",
+    requiredNote: "مطلوب",
+    name: "الاسم",
+    phone: "الموبايل",
+    email: "البريد الإلكتروني",
+    age: "السن",
+    profession: "المهنة",
+    workshop: "الورشة اللي إنت عايزها؟",
+    instructor: "حابب تحضر لمين؟",
+    location: "المكان المناسب ليك؟",
+    locZayed: "الشيخ زايد",
+    locCairo: "القاهرة الجديدة",
+    locOther: "منطقة تانية",
+    otherArea: "اكتب المنطقة",
+    send: "ابعت",
+    successTitle: "تمام، البيانات وصلت",
+    successBody: "شكراً، هنتواصل معاك قريب.",
+    errRequired: "الخانة دي مطلوبة",
+    errEmail: "البريد الإلكتروني مش مظبوط",
+    errPhone: "رقم الموبايل مش مظبوط",
+    errAge: "السن لازم يكون بين 10 و 99",
+    errSend: "فيه مشكلة في الإرسال. جرب تاني.",
   },
-  email: {
-    ar: "الإيميل مش مظبوط",
-    en: "Enter a valid email address",
-  },
-  phone: {
-    ar: "رقم الموبايل مش مظبوط",
-    en: "Enter a valid phone number",
-  },
-  age: {
-    ar: "العمر لازم يكون بين 10 و 99",
-    en: "Enter an age between 10 and 99",
+  en: {
+    skip: "Skip to form",
+    cta: "Register",
+    headline: "Tell us the workshop you want",
+    formTitle: "Register",
+    required: "Required",
+    requiredNote: "Required",
+    name: "Name",
+    phone: "Phone",
+    email: "Email",
+    age: "Age",
+    profession: "Profession",
+    workshop: "Which workshop do you want?",
+    instructor: "Which instructor do you want?",
+    location: "Which location works for you?",
+    locZayed: "Sheikh Zayed",
+    locCairo: "New Cairo",
+    locOther: "Another area",
+    otherArea: "Which area?",
+    send: "Send",
+    successTitle: "Got it",
+    successBody: "Thanks. We'll get back to you soon.",
+    errRequired: "This is a required question",
+    errEmail: "Enter a valid email",
+    errPhone: "Enter a valid phone number",
+    errAge: "Age must be between 10 and 99",
+    errSend: "Couldn't send. Try again.",
   },
 };
 
-function bilingual(key) {
-  return `${messages[key].ar} — ${messages[key].en}`;
+let currentLang = "ar";
+
+function t(key) {
+  return i18n[currentLang][key];
 }
+
+function setLanguage(lang) {
+  currentLang = lang === "en" ? "en" : "ar";
+  const root = document.documentElement;
+  root.lang = currentLang;
+  root.dir = currentLang === "ar" ? "rtl" : "ltr";
+  localStorage.setItem(LANG_KEY, currentLang);
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (key && i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+  });
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    const active = btn.dataset.lang === currentLang;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+}
+
+document.querySelectorAll(".lang-btn").forEach((btn) => {
+  btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+});
+
+setLanguage(localStorage.getItem(LANG_KEY) || "ar");
 
 function setError(id, message) {
   const el = document.getElementById(`error-${id}`);
@@ -89,12 +157,12 @@ function validate() {
   fields.forEach(([id, type]) => {
     const value = String(data.get(id) || "").trim();
     let message = "";
-    if (!value) message = bilingual("required");
-    else if (type === "email" && !isValidEmail(value)) message = bilingual("email");
-    else if (type === "phone" && !isValidPhone(value)) message = bilingual("phone");
+    if (!value) message = t("errRequired");
+    else if (type === "email" && !isValidEmail(value)) message = t("errEmail");
+    else if (type === "phone" && !isValidPhone(value)) message = t("errPhone");
     else if (type === "age") {
       const age = Number(value);
-      if (!Number.isInteger(age) || age < 10 || age > 99) message = bilingual("age");
+      if (!Number.isInteger(age) || age < 10 || age > 99) message = t("errAge");
     }
     if (message) {
       setError(id, message);
@@ -103,10 +171,10 @@ function validate() {
   });
 
   if (!selectedLocation()) {
-    setError("location", bilingual("required"));
+    setError("location", t("errRequired"));
     if (!firstInvalid) firstInvalid = form.querySelector('input[name="location"]');
   } else if (selectedLocation() === "other" && !String(data.get("otherLocation") || "").trim()) {
-    setError("otherLocation", bilingual("required"));
+    setError("otherLocation", t("errRequired"));
     if (!firstInvalid) firstInvalid = otherInput;
   }
 
@@ -133,9 +201,9 @@ function validate() {
   };
 }
 
-function showStatus(type, ar, en) {
-  statusBox.className = `status ${type}`;
-  statusBox.innerHTML = `<strong>${ar}</strong><br><span lang="en">${en}</span>`;
+function showStatus(message) {
+  statusBox.className = "status err";
+  statusBox.textContent = message;
 }
 
 form.addEventListener("submit", async (event) => {
@@ -161,11 +229,7 @@ form.addEventListener("submit", async (event) => {
     successPanel.classList.remove("hidden");
     successPanel.focus();
   } catch (error) {
-    showStatus(
-      "err",
-      "فيه مشكلة في الإرسال. جرب تاني.",
-      "Couldn't send. Try again."
-    );
+    showStatus(t("errSend"));
   } finally {
     submitBtn.disabled = false;
   }

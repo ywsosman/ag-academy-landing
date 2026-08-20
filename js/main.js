@@ -9,19 +9,19 @@ const FORM_ENDPOINT = "/api/submit";
 
 const messages = {
   required: {
-    ar: "هذا الحقل مطلوب",
+    ar: "الخانة دي مطلوبة",
     en: "This field is required",
   },
   email: {
-    ar: "أدخل بريداً إلكترونياً صحيحاً",
+    ar: "الإيميل مش مظبوط",
     en: "Enter a valid email address",
   },
   phone: {
-    ar: "أدخل رقم هاتف صحيح",
+    ar: "رقم الموبايل مش مظبوط",
     en: "Enter a valid phone number",
   },
   age: {
-    ar: "أدخل عمراً بين 10 و 99",
+    ar: "العمر لازم يكون بين 10 و 99",
     en: "Enter an age between 10 and 99",
   },
 };
@@ -118,7 +118,7 @@ function validate() {
   const locationLabel = {
     "sheikh-zayed": "Sheikh Zayed / الشيخ زايد",
     "new-cairo": "New Cairo / القاهرة الجديدة",
-    other: `Another area / منطقة أخرى (${String(data.get("otherLocation") || "").trim()})`,
+    other: `Another area / منطقة تانية (${String(data.get("otherLocation") || "").trim()})`,
   };
 
   return {
@@ -163,8 +163,8 @@ form.addEventListener("submit", async (event) => {
   } catch (error) {
     showStatus(
       "err",
-      "تعذر إرسال النموذج. حاول مرة أخرى.",
-      "Could not send the form. Please try again."
+      "فيه مشكلة في الإرسال. جرب تاني.",
+      "Couldn't send. Try again."
     );
   } finally {
     submitBtn.disabled = false;

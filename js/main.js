@@ -11,10 +11,8 @@ const LANG_KEY = "ag-academy-lang";
 const i18n = {
   ar: {
     skip: "روح للتسجيل",
-    cta: "سجل دلوقتي",
-    headline: "قول لنا الورشة اللي إنت عايزها",
+    headline: "قول لنا الورشة اللي إنت عايزها!",
     formTitle: "التسجيل",
-    required: "مطلوب",
     requiredNote: "مطلوب",
     name: "الاسم",
     phone: "الموبايل",
@@ -39,10 +37,8 @@ const i18n = {
   },
   en: {
     skip: "Skip to form",
-    cta: "Register",
-    headline: "Tell us the workshop you want",
+    headline: "Tell us the workshop you want!",
     formTitle: "Register",
-    required: "Required",
     requiredNote: "Required",
     name: "Name",
     phone: "Phone",
@@ -50,7 +46,7 @@ const i18n = {
     age: "Age",
     profession: "Profession",
     workshop: "Which workshop do you want?",
-    instructor: "Who do you want to take the workshop with?",
+    instructor: "Which instructor would you like to learn from?",
     location: "Which location works for you?",
     locZayed: "Sheikh Zayed",
     locCairo: "New Cairo",

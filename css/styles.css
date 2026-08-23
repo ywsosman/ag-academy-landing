@@ -71,8 +71,9 @@ textarea {
 .skip-link {
   position: absolute;
   inset-inline-start: 1rem;
-  top: -40px;
+  top: 0;
   z-index: 100;
+  transform: translateY(-160%);
   background: var(--lime);
   color: #111;
   padding: 0.6rem 1rem;
@@ -81,7 +82,7 @@ textarea {
 }
 
 .skip-link:focus {
-  top: 1rem;
+  transform: translateY(1rem);
 }
 
 .bg {
@@ -90,7 +91,6 @@ textarea {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(900px 480px at 85% -10%, rgba(197, 209, 45, 0.16), transparent 60%),
     radial-gradient(700px 500px at -10% 80%, rgba(26, 92, 72, 0.35), transparent 55%),
     linear-gradient(180deg, #070807 0%, #0b0d0a 100%);
 }
@@ -100,7 +100,7 @@ textarea {
   width: 42vw;
   max-width: 520px;
   height: 70vh;
-  inset-inline-start: -8vw;
+  left: -8vw;
   top: 12vh;
   opacity: 0.22;
 }
@@ -212,7 +212,7 @@ html[lang="en"] .hero h1 {
 
 .form-card {
   background: linear-gradient(180deg, rgba(24, 27, 22, 0.92), rgba(12, 14, 12, 0.94));
-  border: 1px solid var(--line);
+  border: 1px solid #2a2f24;
   border-radius: 28px;
   box-shadow: var(--shadow);
   overflow: hidden;

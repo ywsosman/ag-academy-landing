@@ -224,8 +224,6 @@ html[lang="en"] .hero h1 {
   justify-content: space-between;
   gap: 1rem;
   padding: 1.35rem 1.5rem;
-  border-bottom: 1px solid var(--line);
-  background: linear-gradient(90deg, rgba(197, 209, 45, 0.08), transparent 55%);
 }
 
 .form-card__head h2 {
